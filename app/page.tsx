@@ -1,117 +1,28 @@
 "use client";
-
-import { useMemo, useState } from "react";
-import { ArrowRight, Bookmark, ChevronDown, Compass, Flame, Menu, Play, Search, Sparkles, X } from "lucide-react";
-
-type Entry = {
-  id: number;
-  title: string;
-  jp: string;
-  type: "Anime" | "Manga";
-  genre: string;
-  year: string;
-  rating: string;
-  status: string;
-  image: string;
-  accent: string;
-};
-
-const entries: Entry[] = [
-  { id: 1, title: "The Apothecary Diaries", jp: "薬屋のひとりごと", type: "Anime", genre: "Mystery", year: "2025", rating: "9.2", status: "Season 2", image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=900&q=85", accent: "#b6a17e" },
-  { id: 2, title: "Blue Lock", jp: "ブルーロック", type: "Anime", genre: "Sports", year: "2024", rating: "8.8", status: "Ongoing", image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=900&q=85", accent: "#537a9d" },
-  { id: 3, title: "孤独のグルメ", jp: "Solitary Gourmet", type: "Manga", genre: "Slice of Life", year: "2025", rating: "9.0", status: "New chapter", image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&q=85", accent: "#9a775b" },
-  { id: 4, title: "Dandadan", jp: "ダンダダン", type: "Anime", genre: "Supernatural", year: "2024", rating: "9.1", status: "Complete", image: "https://images.unsplash.com/photo-1614583225154-5fc比", accent: "#a36a62" },
-  { id: 5, title: "Vagabond", jp: "バガボンド", type: "Manga", genre: "Action", year: "2024", rating: "9.8", status: "Masterpiece", image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=85", accent: "#9a8c72" },
-  { id: 6, title: "Frieren: Beyond Journey’s End", jp: "葬送のフリーレン", type: "Anime", genre: "Fantasy", year: "2024", rating: "9.7", status: "Season 1", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=85", accent: "#829b87" },
-  { id: 7, title: "Chainsaw Man", jp: "チェンソーマン", type: "Manga", genre: "Action", year: "2025", rating: "9.3", status: "New chapter", image: "https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?w=900&q=85", accent: "#a15c4e" },
-  { id: 8, title: "Solo Leveling", jp: "俺だけレベルアップな件", type: "Anime", genre: "Action", year: "2025", rating: "9.0", status: "Season 2", image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&q=85", accent: "#756b91" }
-];
-
-const filters = ["All", "Anime", "Manga"] as const;
-
-export default function Home() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const [query, setQuery] = useState("");
-  const [saved, setSaved] = useState<number[]>([]);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const visible = useMemo(() => entries.filter((entry) => {
-    const matchesType = filter === "All" || entry.type === filter;
-    const text = (entry.title + " " + entry.jp + " " + entry.genre).toLowerCase();
-    return matchesType && text.includes(query.toLowerCase());
-  }), [filter, query]);
-
-  function toggleSaved(id: number) {
-    setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  }
-
-  return (
-    <main>
-      <div className="topline"><span>物語は、ここから。</span><span>STORIES BEGIN HERE — AKIRA</span><span>EST. 2026</span></div>
-      <header className="nav-wrap">
-        <a className="brand" href="#" aria-label="AKIRA home"><span className="brand-mark">ア</span><span>AKIRA<small>アニメ · マンガ</small></span></a>
-        <nav className={mobileMenu ? "nav-links open" : "nav-links"}>
-          <a className="active" href="#discover">Discover</a><a href="#anime">Anime</a><a href="#manga">Manga</a><a href="#genres">Genres</a>
-        </nav>
-        <div className="nav-actions">
-          <label className="searchbox"><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search titles..." aria-label="Search titles"/></label>
-          <button className="login-btn" type="button">Sign in <ArrowRight size={15}/></button>
-          <button className="menu-btn" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu">{mobileMenu ? <X/> : <Menu/>}</button>
-        </div>
-      </header>
-
-      <section className="hero" id="discover">
-        <div className="hero-image" />
-        <div className="hero-grain" />
-        <div className="hero-content">
-          <div className="eyebrow"><span className="red-dot"/> THE WORLD OF JAPANESE STORIES <span className="jp-line">日本の物語</span></div>
-          <h1>Find your<br/><em>next world.</em></h1>
-          <p>From unforgettable anime to stories told one page at a time. Your next obsession starts here.</p>
-          <div className="hero-cta"><a href="#catalog" className="primary-btn"><Play size={15} fill="currentColor"/> Explore library</a><a href="#about" className="text-link">Our story <ArrowRight size={15}/></a></div>
-          <div className="hero-meta"><span>01 / 04</span><span className="meta-rule"/><span>CURATED CULTURE · ENDLESS STORIES</span></div>
-        </div>
-        <div className="hero-side-note">静けさの中に、物語がある。</div>
-      </section>
-
-      <section className="intro-strip" id="about">
-        <div><span className="section-kicker">01 — WELCOME TO AKIRA</span><h2>Not just a library.<br/><em>A feeling.</em></h2></div>
-        <p>A considered space for the worlds you love. Explore new releases, revisit timeless classics, and keep every story close.</p>
-        <div className="vertical-jp">アニメとマンガの世界へ</div>
-      </section>
-
-      <section className="catalog-section" id="catalog">
-        <div className="section-head">
-          <div><span className="section-kicker">02 — THE COLLECTION</span><h2>Explore the <em>library.</em></h2></div>
-          <a href="#catalog" className="view-all">VIEW ALL <ArrowRight size={15}/></a>
-        </div>
-        <div className="catalog-toolbar">
-          <div className="filter-tabs" role="tablist" aria-label="Filter collection">
-            {filters.map((item) => <button key={item} className={filter === item ? "filter-tab selected" : "filter-tab"} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}
-          </div>
-          <span className="result-count">{visible.length.toString().padStart(2, "0")} TITLES FOUND</span>
-        </div>
-        <div className="catalog-grid">
-          {visible.map((entry, index) => <article className="title-card" key={entry.id}>
-            <div className="poster" style={{ backgroundImage: `linear-gradient(180deg, transparent 48%, rgba(10,10,9,.84)), url("${entry.image}")`, backgroundColor: entry.accent }}>
-              <span className="poster-index">{String(index + 1).padStart(2, "0")}</span><span className="type-tag">{entry.type}</span>
-              <button className={saved.includes(entry.id) ? "save-btn saved" : "save-btn"} onClick={() => toggleSaved(entry.id)} aria-label={saved.includes(entry.id) ? "Remove bookmark" : "Save title"}><Bookmark size={16} fill={saved.includes(entry.id) ? "currentColor" : "none"}/></button>
-              <div className="poster-bottom"><span>{entry.status}</span><span>★ {entry.rating}</span></div>
-            </div>
-            <div className="card-info"><div><h3>{entry.title}</h3><p>{entry.jp}</p></div><span className="card-year">{entry.year}</span></div>
-            <div className="card-genre">{entry.genre.toUpperCase()}</div>
-          </article>)}
-        </div>
-        {visible.length === 0 && <div className="empty-state">No titles found. Try another search.</div>}
-      </section>
-
-      <section className="feature-band" id="genres">
-        <div className="feature-copy"><span className="section-kicker">03 — YOUR NEXT CHAPTER</span><h2>One universe.<br/><em>Many stories.</em></h2><p>From quiet everyday moments to worlds on the edge of imagination — there is always something worth discovering.</p><a href="#catalog" className="text-link">Browse by genre <ArrowRight size={15}/></a></div>
-        <div className="genre-list"><a href="#catalog"><span>01</span> Action <ArrowRight/></a><a href="#catalog"><span>02</span> Fantasy <ArrowRight/></a><a href="#catalog"><span>03</span> Romance <ArrowRight/></a><a href="#catalog"><span>04</span> Mystery <ArrowRight/></a><a href="#catalog"><span>05</span> Slice of life <ArrowRight/></a></div>
-        <div className="feature-kanji">物<br/>語</div>
-      </section>
-
-      <section className="coming-section" id="anime"><div className="coming-mark"><Sparkles size={18}/></div><div><span className="section-kicker">COMING INTO FOCUS</span><h2>Your watchlist.<br/><em>Your reading shelf.</em></h2><p>Personal profiles, episode tracking, manga reading progress, and curated recommendations are part of the AKIRA roadmap.</p></div><div className="coming-note"><Flame size={17}/> MADE FOR THE FANS<br/><small>Built with care, one chapter at a time.</small></div></section>
-
-      <footer><a className="brand footer-brand" href="#"><span className="brand-mark">ア</span><span>AKIRA<small>アニメ · マンガ</small></span></a><span>© 2026 AKIRA. MADE FOR STORY LOVERS.</span><span>物語は続く。</span></footer>
-    </main>
-  );
+import {useState} from "react";
+import {ArrowUpRight,CircleHelp,Gem,Menu,Plus,Spade,Users,X} from "lucide-react";
+type Card={r:string;s:string};
+const suits=["♠","♥","♦","♣"], ranks=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+const deck=()=>ranks.flatMap(r=>suits.map(s=>({r,s}))).sort(()=>Math.random()-.5);
+const fmt=(n:number)=>n.toLocaleString("en-US");
+function CardView({card,back=false}:{card?:Card;back?:boolean}){return <div className={"card "+(back?"back":"")+" "+(["♥","♦"].includes(card?.s||"")?"red":"")}>{back?"♠":<><b>{card?.r}</b><span>{card?.s}</span></>}</div>}
+export default function Home(){
+ const[chips,setChips]=useState(25000),[open,setOpen]=useState(false),[hand,setHand]=useState(false),[stage,setStage]=useState(0),[mine,setMine]=useState<Card[]>([]),[board,setBoard]=useState<Card[]>([]),[cards,setCards]=useState<Card[]>([]),[pot,setPot]=useState(0),[status,setStatus]=useState("Шинэ гар эхлүүлэхэд бэлэн"),[menu,setMenu]=useState(false);
+ function start(){const d=deck();setCards(d.slice(2));setMine(d.slice(0,2));setBoard([]);setPot(750);setChips(v=>Math.max(0,v-500));setStage(1);setHand(true);setStatus("Pre-flop · Таны ээлж")}
+ function next(){if(!hand){start();return} if(stage>=4){setChips(v=>v+pot+500);setPot(0);setMine([]);setBoard([]);setHand(false);setStage(0);setStatus("Showdown · Дадлагын гар дууслаа");return}
+ const count=stage===1?3:1;setBoard(v=>[...v,...cards.slice(v.length,v.length+count)]);setStage(v=>v+1);setChips(v=>Math.max(0,v-500));setPot(v=>v+500);setStatus(["","Flop · Таны ээлж","Turn · Таны ээлж","River · Таны ээлж","Showdown · Гар дууслаа"][stage+1]);}
+ function fold(){setHand(false);setStage(0);setMine([]);setBoard([]);setPot(0);setStatus("Та fold хийлээ · Дараагийн гарыг эхлүүлээрэй")}
+ function action(){if(!hand){start();return}next()}
+ return <main>
+ <div className="topline"><span><i/> NOIR POKER ROOM</span><span>PLAY SMART. STAY SHARP.</span><span>FREE PLAY · NO REAL MONEY</span></div>
+ <header className="nav"><a className="brand" href="#"><span className="mark"><Spade fill="currentColor"/></span><span>NOIR<small>POKER CLUB</small></span></a><nav className={menu?"links show":"links"}><a href="#lobby">Lobby</a><a href="#tables">Tables</a><a href="#leaderboard">Leaderboard</a><a href="#guide">How to play</a></nav><div className="navright"><div className="wallet"><Gem size={15}/><b>{fmt(chips)}</b><small>FREE CHIPS</small></div><button className="gold smallbtn" onClick={()=>setOpen(true)}>PLAY NOW <ArrowUpRight size={14}/></button><button className="menubtn" onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div></header>
+ <section className="hero" id="lobby"><div className="hero-copy"><div className="eyebrow"><i/> THE PRIVATE TABLE EXPERIENCE</div><h1>Play the hand.<br/><em>Own the moment.</em></h1><p>Тайван сууж, нүүдлээ бод. NOIR бол покерын дүрэм, тактикаа үнэгүй дадлагажуулах premium онлайн клуб.</p><div className="actions"><button className="gold" onClick={()=>setOpen(true)}>ШИРЭЭНД СУУХ <ArrowUpRight size={16}/></button><a className="outline" href="#tables">ШИРЭЭНҮҮД ҮЗЭХ</a></div><div className="stats"><div><b>24/7</b><small>OPEN TABLES</small></div><i/><div><b>100%</b><small>FREE PLAY</small></div><i/><div><b>6 MAX</b><small>TEXAS HOLD’EM</small></div></div></div><div className="art"><div className="orbit o1"/><div className="orbit o2"/><div className="ace"><b>A</b><span>♠</span></div><div className="king"><b>K</b><span>♥</span></div><div className="chips"><i/><i/><i/><i/></div><small>THE ART OF THE GAME</small></div></section>
+ <div className="ticker">♠　 TEXAS HOLD’EM　 ·　 STRATEGY　 ·　 PATIENCE　 ·　 DISCIPLINE　 ·　 TEXAS HOLD’EM　 ♠</div>
+ <section className="section" id="tables"><div className="heading"><div><label>01 — CHOOSE YOUR TABLE</label><h2>Find your <em>seat.</em></h2></div><a href="#guide">TABLE RULES ↗</a></div><div className="tables">
+ {["Midnight Hold’em","First Steps","Quick Orbit"].map((name,i)=><article className="tablecard" key={name}><div className="tabletop"><span className={i?"tag muted":"tag"}>{["MOST POPULAR","BEGINNER","FAST GAME"][i]}</span><span><Users size={13}/> {["4 / 6","2 / 6","5 / 6"][i]}</span></div><div className={"felt f"+i}><div>♠<b>NOIR</b><small>HOLDEM</small></div></div><div className="tableinfo"><div><h3>{name}</h3><p>Texas Hold’em · 6 max</p></div><b>{["100 / 200","10 / 20","50 / 100"][i]}<small>BLINDS</small></b></div><button className="join" onClick={()=>setOpen(true)}>JOIN TABLE <ArrowUpRight size={14}/></button></article>)}
+ </div></section>
+ <section className="lower"><div id="leaderboard"><label>02 — THIS WEEK</label><h2>Top <em>players.</em></h2>{[["01","K","Kaito","82,450"],["02","M","Mika","76,200"],["03","R","Ren","69,850"],["04","Y","Yuna","58,100"]].map(x=><div className="rank" key={x[0]}><span>{x[0]}</span><i>{x[1]}</i><b>{x[2]}</b><strong>{x[3]}</strong></div>)}</div><div id="guide"><div className="help"><CircleHelp/></div><label>03 — NEW TO THE TABLE?</label><h2>Learn the <em>game.</em></h2><p>Texas Hold’em-д тоглогч бүр 2 хувийн карт авна. Ширээн дээр 5 нийтийн карт нээгдэж, хамгийн хүчтэй 5 картын хослол ялагч болно.</p>{[["01","Royal Flush","Хамгийн өндөр хослол"],["02","Straight Flush","Дараалсан ижил масть"],["03","Four of a Kind","Ижил 4 карт"]].map(x=><div className="handrank" key={x[0]}><span>{x[0]}</span><b>{x[1]}</b><small>{x[2]}</small></div>)}</div></section>
+ <footer><a className="brand" href="#"><span className="mark"><Spade/></span><span>NOIR<small>POKER CLUB</small></span></a><p>© 2026 NOIR POKER CLUB · FREE-TO-PLAY PRACTICE ROOM</p><span>PLAY RESPONSIBLY</span></footer>
+ {open&&<div className="backdrop"><div className="modal"><div className="modalhead"><b>♠　NOIR <small>PRIVATE TABLE</small></b><button onClick={()=>setOpen(false)}><X/></button></div><div className="tablelabel"><i/> PRACTICE TABLE <span>BLINDS 100 / 200</span></div><div className="pokerfelt"><div className="watermark">NOIR<small>POKER CLUB</small></div><div className="op op1"><i>K</i><b>Kaito</b><small>18,400</small><div><CardView back/><CardView back/></div></div><div className="op op2"><i>M</i><b>Mika</b><small>32,750</small><div><CardView back/><CardView back/></div></div><div className="op op3"><i>R</i><b>Ren</b><small>22,100</small><div><CardView back/><CardView back/></div></div><div className="pot">POT <b>{fmt(pot)}</b></div><div className="board">{[0,1,2,3,4].map(i=><CardView key={i} card={board[i]} back={!board[i]}/>)}</div><div className="op op4"><i>Y</i><b>Yuna</b><small>15,600</small></div><div className="op op5"><i>A</i><b>Akio</b><small>28,900</small></div><div className="you"><small>YOUR SEAT · {fmt(chips)} CHIPS</small><div>{mine.length?mine.map((c,i)=><CardView key={i} card={c}/>):<><CardView back/><CardView back/></>}</div></div></div><div className="status">{status}</div><div className="tablebuttons"><button onClick={fold} disabled={!hand}>FOLD</button><button className="gold" onClick={action}><Plus size={14}/>{hand?(stage===4?"SHOWDOWN":"CALL · 500"):"DEAL CARDS"}</button><button onClick={next} disabled={!hand}>NEXT STREET</button></div><div className="modalfoot"><span>FREE PRACTICE CHIPS · NO CASH VALUE</span><button onClick={()=>{setChips(25000);setStatus("25,000 үнэгүй chip сэргээгдлээ")}}>RESET CHIPS</button></div></div></div>}
+ </main>
 }
