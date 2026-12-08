@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "AKIRA — Anime & Manga",
   description: "Discover anime, read manga, and find your next story. AKIRA — a Japanese-inspired anime and manga destination.",
   applicationName: "AKIRA",
-  metadataBase: new URL("https://akira.example"),
+  metadataBase: new URL("https://badruugn1-code.github.io/kairo-anime-manga/"),
   openGraph: {
     title: "AKIRA — Anime & Manga",
     description: "A home for stories beyond imagination.",
